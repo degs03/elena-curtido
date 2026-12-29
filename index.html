@@ -80,6 +80,56 @@ dialog{border:0;border-radius:6px;background:var(--m);width:min(1150px,96vw);max
 @media(max-width:405px){.mast h1{font-size:21px}.arrangements{gap:4px}.arrangements button{font-size:10.4px}.tools{gap:4px;font-size:12px}.tools button,.miniFile{padding-inline:5px}.tools button:not(.tiny){min-width:32px}.options{grid-template-columns:1fr 1fr}.options>label:first-child{grid-column:1/-1}.options select{font-size:14px}.selectbar select{font-size:13px}.all{font-size:12px}.form.c-mode .hgroup h2{font-size:23px}}
 @media(max-width:354px){.mast h1{font-size:19px}#collage{font-size:12px;padding:5px 9px}.arrangements button{font-size:10px}.tools button:not(.tiny){min-width:28px}}
 
+body.ios{--bottom:env(safe-area-inset-bottom,0px);padding-bottom:calc(117px + var(--bottom))}
+html:has(body.ios){scroll-padding-bottom:145px}
+body.ios :is(input,select,textarea,button){scroll-margin-bottom:112px}
+body.ios #toast{bottom:calc(112px + var(--bottom));pointer-events:none}
+body.ios .head button span{display:inline}
+body.ios .head button{white-space:nowrap}
+body.ios .tip{font-size:13px}
+#photoDock{position:fixed;bottom:0;left:0;right:0;z-index:5;isolation:isolate;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(3px + var(--bottom));background:#faf9f5;border-top:1px solid #dad9d1;box-shadow:0 -4px 18px #101f2c0a}
+#photoDock .dockRow,#photoTips{max-width:570px;margin:auto;display:flex;align-items:center;justify-content:center}
+#photoDock .primary,#retryPhoto{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:750;font-size:16px;padding:12px 10px;min-height:48px;line-height:1.3;border-radius:7px;width:100%}
+#photoDock .primary:active,#retryPhoto:active{background:#334a5a}
+#photoDock .primary:disabled{opacity:.65}
+#photoTips{font-size:12px;line-height:1.28;color:#43535e;gap:8px;text-align:center;flex-wrap:wrap;min-height:33px}
+#photoAlt{padding:8px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#bc945d;color:#6a4a23;min-height:34px}
+#photoAlt:hover{background:transparent}
+#manyPhotos{width:100%;margin:4px 0 16px;padding:13px;line-height:1.3}
+#fileOptions{border-top:1px solid var(--b);padding-top:8px}
+#fileOptions summary{font-size:14px}
+#fileOptions p{font-size:13px;line-height:1.5;color:var(--a);padding:6px 0 12px}
+#fileOptions #png{background:none;border:1px solid var(--t);color:var(--t);font-size:14px}
+#photoDialog{padding:17px 17px 19px;border-radius:12px;max-width:470px;max-height:94vh;max-height:94dvh;width:calc(100% - 24px);overscroll-behavior:contain;margin:auto;background:#faf9f5}
+#photoDialog .photoHead,#slideTools{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#photoHeading{font-size:24px}
+#photoClose{color:#6e512d;font-size:14px;padding:10px 5px}
+#photoTip{font-size:15px;margin:9px 0 14px;line-height:1.45}
+#imageBox{text-align:center;display:flex;align-items:center;justify-content:center;background:#e7e7e1;border-radius:4px;padding:9px}
+#photoOutput{display:block;max-height:48vh;max-height:48dvh;max-width:100%;width:auto;height:auto;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto;box-shadow:0 2px 8px #101f2c1c}
+#safariTip{margin-top:11px;color:var(--a);font-size:12.5px;line-height:1.48}
+#retryPhoto{margin-top:12px;font-size:14px}
+#slideTools{font-size:12px;margin-top:6px}
+#slideTools button{padding-inline:2px;min-height:43px}
+#photoDialog[open]{display:block}
+#photoDialog.fallback{z-index:1000;position:fixed;inset:0;box-shadow:0 0 0 100vmax #101f2cb3}
+html:has(#photoDialog[open]){overflow:hidden}
+body.ios #save{letter-spacing:-.01em}
+@media(max-width:365px){#photoTips{gap:4px;font-size:11px}.ios .head button,.ios .head label{font-size:11px;padding-inline:6px}#photoHeading{font-size:21px}#photoDock{padding-inline:10px}}
+@media(max-height:510px){#photoDock{padding-top:5px}#photoTips{min-height:25px}#photoAlt{min-height:25px;padding:4px 0}#photoDock .primary{min-height:42px;padding:8px}#photoOutput{max-height:43vh}}
+@media(max-width:760px){body.ios input:not([type=range]):not([type=file]),body.ios select:not(#pick),body.ios textarea{font-size:16px}}
+@media(min-width:761px){body.ios .left{--ph:clamp(295px,calc(100svh - 411px),720px)}}
+body.ios #photoDock,body.ios #photoDialog p,body.ios #photoDialog button,body.ios #manyPhotos{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body.ios #toPhotos{font-weight:650}
+@media(max-width:760px) and (orientation:portrait){
+ body.ios .left{--ph:clamp(294px,calc(100svh - 358px - var(--bottom)),545px)}
+ body.ios .wide.c-mode .left #preview{max-height:var(--ph);width:min(100%,calc(var(--ph) * var(--ratio)))}
+ body.ios .mast{margin-top:11px;margin-bottom:9px;gap:8px}
+ body.ios .formats button{padding-block:6px}
+ body.ios .board{padding:10px}
+}
+body.ios .head label,body.ios #save{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+
 </style>
 </head>
 <body>
@@ -138,6 +188,24 @@ dialog{border:0;border-radius:6px;background:var(--m);width:min(1150px,96vw);max
 </div></div>
 </main>
 <dialog id="dialog"><div class="hgroup spread"><h2>Elegí una plantilla</h2><button id="close" class="outline">Cerrar ×</button></div><div id="tiles"></div></dialog>
+<aside id="photoDock" hidden aria-label="Guardar imagen en Fotos">
+ <div class="dockRow">
+  <button type="button" id="toPhotos" class="primary" aria-describedby="dockHelp" disabled>
+    <svg width="21" height="23" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 22h14a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 18 9h-3M11 15V2m-4.5 4.5L11 2l4.5 4.5"/></svg>
+    <span id="saveLabel">Guardar en Fotos</span>
+  </button>
+ </div>
+ <div id="photoTips"><span id="dockHelp">Elegí «Guardar imagen» en el menú.</span><button type="button" id="photoAlt">¿No aparece?</button></div>
+</aside>
+<dialog id="photoDialog" aria-labelledby="photoHeading" aria-describedby="photoTip">
+ <div class="photoHead"><h2 id="photoHeading">Guardar en Fotos</h2><button id="photoClose" type="button" aria-label="Cerrar vista de la imagen">Cerrar</button></div>
+ <p id="photoTip"></p>
+ <div id="imageBox"><img id="photoOutput" alt="Publicación terminada en su tamaño original"></div>
+ <div id="slideTools" hidden><button type="button" id="earlier" aria-label="Imagen anterior">← Anterior</button><span id="slideCount" aria-live="polite"></span><button type="button" id="later" aria-label="Imagen siguiente">Siguiente →</button></div>
+ <button type="button" id="retryPhoto" class="primary" hidden>Abrir el menú de iPhone</button>
+ <p id="safariTip">Si el menú no aparece, abrí la página en Safari.</p>
+</dialog>
+
 <div id="toast" role="status" hidden></div>
 <script>/*!
 
@@ -378,6 +446,7 @@ function update(){
  $('note').textContent=it.demo&&!s.photo?'Muestra con foto de IA y datos de ejemplo. Subí una foto real y revisá la información antes de publicar.':empty.length?'Completá los campos pendientes. '+empty.join(' · '):pending(it)?'Falta confirmar los datos antes de publicar.':'';
  $('png').textContent=pending(it)?'Descargar borrador PNG':'Descargar PNG';
  if(it.id==='collage')updateCollageNote();
+ refreshPhoto();
  refreshCaption();
 }
 function fillPhoto(){
@@ -452,14 +521,14 @@ function dataURL(file){return new Promise((resolve,reject)=>{const r=new FileRea
 $('file').onchange=async e=>{
  const f=e.target.files[0],s=cur();if(!f)return;e.target.value='';
  if(!/^image\/(jpeg|webp|png)$/i.test(f.type)){warn('Elegí una imagen JPG, PNG o WebP.');return}
- const token=++loading;
+ const token=++loading;singlePhotoLoading=true;refreshPhoto();
  try{
   const src=await dataURL(f),img=await loadImage(src);
   if(token!==loading)return;
   s.photo={src,w:img.naturalWidth,h:img.naturalHeight,name:f.name};s.pan=[50,50,100];s.checked=false;
   modified=true;
   if(s===cur()){fillPhoto();update();$('crop').open=true}
- }catch{warn('No se pudo abrir la foto. Probá con otro archivo.')}
+ }catch{warn('No se pudo abrir la foto. Probá con otro archivo.')}finally{if(token===loading){singlePhotoLoading=false;refreshPhoto()}}
 };
 $('caption').oninput=()=>{(it.car?states.car1:cur()).caption=$('caption').value;modified=true;$('caphelp').textContent='Texto personalizado. Revisalo si cambiás los datos del aviso.'};
 $('renew').onclick=()=>{(it.car?states.car1:cur()).caption=null;refreshCaption();modified=true};
@@ -469,7 +538,7 @@ $('copy').onclick=async()=>{
 };
 $('save').onclick=()=>{
  if(busyPhotos){warn('Esperá a que se terminen de preparar las fotos.');return}
- saveFile(new Blob([JSON.stringify({app:'EC-publicaciones-1',states,fmt,id:it.id,collage:coll})],{type:'application/json'}),'EC-Proyecto-'+it.id+'.json');modified=false;warn('Para continuar después, abrí el JSON desde este editor.')
+ saveFile(new Blob([JSON.stringify({app:'EC-publicaciones-1',states,fmt,id:it.id,collage:coll})],{type:'application/json'}),'EC-Proyecto-'+it.id+'.json');modified=false;warn(isPhonePhotos?'Proyecto en Archivos › Descargas. Para guardar la imagen, tocá Guardar en Fotos.':'Para continuar después, abrí el JSON desde este editor.')
 };
 $('load').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';
@@ -531,8 +600,8 @@ async function output(kind){
    const file=kind==='png'?await pngBlob(svg,sizes[f]):new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
    saveFile(file,filename(i,f)+'.'+kind);
   }
-  warn(pending(i)?'Borrador descargado. Revisá los datos antes de publicar.':'Descarga preparada.');
- }catch(e){console.error(e);warn('No se pudo descargar. Volvé a intentar en Chrome o Edge.')}
+  warn(isPhonePhotos?'Buscá el archivo en Archivos › Descargas.':pending(i)?'Borrador descargado. Revisá los datos antes de publicar.':'Descarga preparada.');
+ }catch(e){console.error(e);warn(isPhonePhotos?'Probá con Guardar en Fotos desde Safari.':'No se pudo descargar. Volvé a intentar en Chrome o Edge.')}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
 for(const name of ['png','svg','allpng'])$(name).onclick=()=>output(name);
@@ -706,7 +775,7 @@ function updatePan(){
  if(!cell||!f)return;
  const pos=collageMeasure(f,+cell.getAttribute('width'),+cell.getAttribute('height'));
  for(const [k,v] of Object.entries(pos))cell.querySelector('image').setAttribute(k,v);
- syncCrop();modified=true
+ syncCrop();modified=true;refreshPhoto()
 }
 for(const [j,id] of ['cx','cy','cz'].entries())$(id).oninput=()=>{coll.photos[coll.index].pan[j]=Number($(id).value);updatePan()};
 $('cCenter').onclick=()=>{coll.photos[coll.index].pan=[50,50,100];updatePan()};
@@ -746,9 +815,9 @@ async function optimizedPhoto(f){
 }
 async function receivePhotos(files,replace=false){
  if(busyPhotos){warn('Ya estoy preparando las fotos. En un momento podés agregar más.');return}
- busyPhotos=true;
+ busyPhotos=true;refreshPhoto();
  try{await loadGroup(files,replace)}
- finally{busyPhotos=false;drawThumbnails()}
+ finally{busyPhotos=false;drawThumbnails();refreshPhoto()}
 }
 async function loadGroup(files,replace=false){
  if(!files.length)return;
@@ -781,6 +850,153 @@ for(const [id,replace] of [['collageFiles',false],['replacePhoto',true]])$(id).o
 $('addBox').ondragover=e=>{e.preventDefault();$('addBox').classList.add('dragging')};
 $('addBox').ondragleave=()=>$('addBox').classList.remove('dragging');
 $('addBox').ondrop=e=>{e.preventDefault();$('addBox').classList.remove('dragging');receivePhotos(e.dataTransfer.files)};
+
+const isPhonePhotos=/iP(?:hone|ad|od)/i.test(navigator.userAgent)||
+ (navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform+' '+navigator.userAgent))||
+ (navigator.maxTouchPoints>0&&/AppleWebKit/i.test(navigator.userAgent)&&!/Android/i.test(navigator.userAgent)&&'standalone' in navigator);
+let photoSerial=0,photoJob=null,photoTimer=0,photoWorking=false,photoShareOpen=false,photoPage=0,photoSet=[],photoObjectURL='',singlePhotoLoading=false;
+const photoWaiting=()=>it.id==='collage'?busyPhotos:singlePhotoLoading;
+const needsPhotos=()=>it.id==='collage'&&coll.photos.length<2;
+const canSend=files=>{
+ if(typeof navigator.share!=='function')return false;
+ try{return typeof navigator.canShare!=='function'||navigator.canShare({files})}catch{return false}
+};
+function photoButtons(){
+ if(!isPhonePhotos)return;
+ const wait=photoWaiting(),disabled=photoWorking||photoShareOpen||wait;
+ $('toPhotos').disabled=$('photoAlt').disabled=$('manyPhotos').disabled=disabled;
+ $('saveLabel').textContent=wait?'Preparando las fotos…':photoWorking?'Preparando la imagen…':'Guardar en Fotos';
+ $('dockHelp').textContent=needsPhotos()?'Elegí dos fotos como mínimo.':typeof navigator.share==='function'?'Elegí «Guardar imagen» en el menú.':'Mantené presionada la imagen.';
+ $('photoAlt').textContent=typeof navigator.share==='function'?'¿No aparece?':'Ver imagen';
+ $('manyPhotos').textContent=it.car?'Guardar las 4 placas en Fotos':'Guardar los 3 tamaños en Fotos';
+}
+function refreshPhoto(){
+ if(!isPhonePhotos)return;
+ ++photoSerial;photoJob=null;clearTimeout(photoTimer);photoButtons();
+ if(!needsPhotos()&&!photoWaiting()){
+  photoTimer=setTimeout(()=>{if(!document.hidden&&!photoWorking&&!photoShareOpen)makePhoto().catch(()=>{})},440);
+ }
+}
+function makePhoto(){
+ clearTimeout(photoTimer);
+ if(photoJob&&photoJob.rev===photoSerial)return photoJob.promise;
+ const desired=it,format=fmt,rev=photoSerial,name=filename(desired,format)+'.png';
+ const job={rev,blob:null};
+ photoJob=job;
+ job.promise=(async()=>{
+  await document.fonts.ready;
+  if(rev!==photoSerial)return null;
+  const image=await pngBlob(asSVG(desired,format),sizes[format]);
+  if(rev!==photoSerial)return null;
+  job.blob=new File([image],name,{type:'image/png'});
+  return job.blob;
+ })().catch(e=>{if(photoJob===job)photoJob=null;throw e});
+ return job.promise;
+}
+function releasePhoto(){
+ if(photoObjectURL)URL.revokeObjectURL(photoObjectURL);
+ photoObjectURL='';
+ $('photoOutput').removeAttribute('src');
+}
+function resetPhotoView(){
+ releasePhoto();photoSet=[];photoPage=0;
+}
+function switchPhoto(n){
+ if(!photoSet[n])return;
+ releasePhoto();photoPage=n;
+ const img=$('photoOutput');
+ photoObjectURL=URL.createObjectURL(photoSet[n]);
+ img.src=photoObjectURL;
+ img.alt='Imagen '+(n+1)+' de '+photoSet.length+' · '+photoSet[n].name.replace(/\.png$/,'');
+ $('slideTools').hidden=photoSet.length===1;
+ $('slideCount').textContent=(n+1)+' de '+photoSet.length;
+ $('earlier').disabled=n===0;$('later').disabled=n===photoSet.length-1;
+}
+function photoPreview(files,reason='hold'){
+ if(!files.length)return;
+ const dlg=$('photoDialog');
+ $('photoHeading').textContent=files.length===1?'Guardar en Fotos':'Guardar las imágenes';
+ $('photoTip').textContent=(reason==='again'?'Tocá «Abrir el menú de iPhone» y elegí «Guardar imagen». También podés mantener presionada la imagen.':'Mantené presionada la imagen y elegí «Guardar en Fotos» o «Guardar imagen».')+(files.length>1?' Repetí el paso con cada imagen.':'');
+ $('retryPhoto').hidden=!canSend(files);
+ $('safariTip').textContent='Si no ves esa opción, abrí la página en Safari. Guardá tu proyecto antes de cambiar de navegador.';
+ photoSet=files;switchPhoto(0);
+ if(!dlg.open){
+   if(typeof dlg.showModal==='function')dlg.showModal();
+   else{dlg.setAttribute('open','');dlg.classList.add('fallback')}
+ }
+}
+function closePhoto(){
+ const dlg=$('photoDialog');
+ if(!dlg.open)return;
+ if(typeof dlg.close==='function')dlg.close();
+ else{dlg.removeAttribute('open');resetPhotoView()}
+}
+async function sendPhotos(files,hold=false){
+ if(hold||!canSend(files)){photoPreview(files);return}
+ if(navigator.userActivation&&navigator.userActivation.isActive===false){
+   photoPreview(files,'again');return
+ }
+ photoShareOpen=true;photoButtons();$('retryPhoto').disabled=true;
+ try{
+  // iOS offers the Photos action for a file-only payload.
+  await navigator.share({files});
+  if($('photoDialog').open)closePhoto();
+ }catch(e){
+  if(e.name!=='AbortError')photoPreview(files,e.name==='NotAllowedError'?'again':'hold')
+ }finally{
+  photoShareOpen=false;photoButtons();$('retryPhoto').disabled=false;
+ }
+}
+async function takePhoto(kind){
+ if(photoWorking||photoShareOpen||photoWaiting())return;
+ if(needsPhotos()){warn('Agregá al menos dos fotos para armar el collage.');return}
+ const revision=photoSerial,current=it,format=fmt;
+ $('toast').hidden=true;
+ try{
+  // With a prepared PNG, call share synchronously inside the tap.
+  if(kind!=='all'&&photoJob?.rev===revision&&photoJob.blob){
+   await sendPhotos([photoJob.blob],kind==='hold');return;
+  }
+  photoWorking=true;photoButtons();
+  const selected=await makePhoto();
+  if(!selected||revision!==photoSerial){warn('Cambió la imagen. Volvé a tocar Guardar en Fotos.');return}
+  const files=[];
+  if(kind==='all'){
+   const list=current.car?car.map(i=>[i,'post']):Object.keys(sizes).map(s=>[current,s]);
+   for(const [i,f] of list){
+    if(revision!==photoSerial)break;
+    if(i===current&&f===format){files.push(selected);continue}
+    const png=await pngBlob(asSVG(i,f),sizes[f]);
+    files.push(new File([png],filename(i,f)+'.png',{type:'image/png'}));
+   }
+  }else files.push(selected);
+  if(revision!==photoSerial){warn('Cambió la imagen. Volvé a tocar Guardar en Fotos.');return}
+  photoWorking=false;photoButtons();
+  await sendPhotos(files,kind==='hold');
+ }catch(e){
+  warn('No se pudo preparar la imagen. Guardá el proyecto y volvé a abrirlo en Safari.');
+ }finally{photoWorking=false;photoButtons()}
+}
+if(isPhonePhotos){
+ document.body.classList.add('ios');
+ $('photoDock').hidden=false;
+ const mainButtons=$('png').parentNode,saveZip=$('allpng'),options=document.createElement('details');
+ options.id='fileOptions';
+ options.innerHTML='<summary>Otras descargas · PNG, SVG y ZIP</summary><p>Estos archivos se guardan en <b>Archivos › Descargas</b>. Para ver la publicación en la fototeca, usá <b>Guardar en Fotos</b>.</p>';
+ const multi=document.createElement('button');multi.id='manyPhotos';multi.type='button';multi.className='outline';
+ mainButtons.before(multi,options);options.append(mainButtons,saveZip);
+ $('toPhotos').onclick=()=>takePhoto('one');
+ $('manyPhotos').onclick=()=>takePhoto('all');
+ $('photoAlt').onclick=()=>takePhoto('hold');
+ $('photoClose').onclick=closePhoto;$('photoDialog').addEventListener('close',resetPhotoView);
+ $('retryPhoto').onclick=()=>{if(!photoShareOpen&&photoSet.length)sendPhotos([...photoSet])};
+ $('earlier').onclick=()=>switchPhoto(photoPage-1);$('later').onclick=()=>switchPhoto(photoPage+1);
+ $('save').title='Descargar proyecto editable en Archivos';
+ const dock=$('photoDock');
+ const fitKeyboard=()=>{dock.hidden=!!(window.visualViewport&&window.innerHeight-window.visualViewport.height>130&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName))};
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',fitKeyboard);
+ document.addEventListener('focusout',()=>setTimeout(fitKeyboard,50));
+}
 
 window.ready=(async()=>{await Promise.all([...document.fonts].map(font=>font.load()));await document.fonts.ready;show(location.hash==='#collage'?collageItem:it);
  if(location.hash==='#collage')requestAnimationFrame(()=>window.scrollTo(0,0));
